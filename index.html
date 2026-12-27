@@ -2,303 +2,472 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumeworks — 轻量 Fabric 模组</title>
-<meta name="description" content="Lumeworks 是一款轻量的 Minecraft Fabric 探索辅助模组，为旅途补上几盏微光。">
-<!--
-  Lumeworks 站点 · 1.0.4
-  公开版本：普通模组官网
-  预留：隐藏入口在后续版本更新后解锁，暂不启用
--->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6b5e'/%3E%3Cpath d='M16 7l3.5 6.5L26 16l-6.5 2.5L16 25l-3.5-6.5L6 16l6.5-2.5z' fill='%23f3f1ec'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumeworks — Minecraft 辅助模组官网</title>
 <style>
   :root{
-    --bg:#eef0ee;
-    --paper:#ffffff;
-    --ink:#1f2421;
-    --muted:#5c635e;
-    --line:#d8dcd7;
-    --accent:#2f6b5e;
-    --accent-soft:#e3ece9;
-    --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+    --bg:#0f1211;
+    --surface:#161b19;
+    --surface-2:#1e2622;
+    --border:#2a3530;
+    --text:#e8f0ed;
+    --muted:#9fb3ac;
+    --green:#1bd96a;
+    --green-dark:#12a84f;
+    --amber:#e8b84b;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg);
-    color:var(--ink);
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Inter","Segoe UI","Microsoft YaHei",sans-serif;
     line-height:1.6;
+    position:relative;
+    min-height:100vh;
   }
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
+  a{color:inherit;text-decoration:none}
+  code{
+    font-family:"JetBrains Mono","Consolas",monospace;
+    font-size:13px;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:6px;
+    padding:2px 6px;color:#bfe9cf;
+  }
 
-  /* ===== 导航 ===== */
-  header{
-    position:sticky;top:0;z-index:20;
-    background:rgba(238,240,238,.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
+  .announce{
+    background:linear-gradient(90deg,rgba(27,217,106,.14),rgba(27,217,106,.04));
+    border-bottom:1px solid var(--border);
+    font-size:13px;color:var(--muted);
+    text-align:center;padding:8px 16px;
   }
-  .nav{
-    max-width:960px;margin:0 auto;padding:14px 20px;
-    display:flex;align-items:center;gap:24px;
-  }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink)}
-  .brand svg{display:block}
-  .nav-links{display:flex;gap:18px;margin-left:auto;font-size:14px}
-  .nav-links a{color:var(--muted)}
-  .nav-links a:hover{color:var(--accent);text-decoration:none}
+  .announce b{color:var(--green)}
 
-  main{max-width:960px;margin:0 auto;padding:0 20px}
-
-  /* ===== Hero ===== */
-  .hero{
-    padding:72px 0 56px;
-    display:grid;grid-template-columns:1fr;gap:28px;
+  .topbar{
+    position:sticky;top:0;z-index:20;height:56px;
+    background:rgba(11,14,13,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    display:flex;align-items:center;padding:0 20px;gap:24px;
   }
-  .hero .tag{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--mono);font-size:13px;color:var(--accent);
-    background:var(--accent-soft);border:1px solid #c9d8d3;
-    padding:4px 12px;border-radius:999px;width:fit-content;
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
+  .brand-mark{
+    width:28px;height:28px;border-radius:7px;background:var(--green);
+    display:grid;place-items:center;color:#06140b;font-weight:900;
   }
-  .hero h1{
-    font-size:44px;line-height:1.15;font-weight:800;letter-spacing:-.5px;
-    margin:18px 0 14px;
-  }
-  .hero p.lead{font-size:17px;color:var(--muted);max-width:560px}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .topnav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+  .topnav a:hover{color:var(--text)}
+  .top-right{margin-left:auto;display:flex;gap:10px;align-items:center}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:12px 20px;border-radius:10px;font-size:15px;font-weight:600;
-    border:1px solid transparent;cursor:pointer;
+    border-radius:8px;padding:8px 14px;font-size:14px;
+    border:1px solid transparent;cursor:pointer;transition:.15s;
   }
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:#27584d;text-decoration:none}
-  .btn-ghost{background:var(--paper);border-color:var(--line);color:var(--ink)}
-  .btn-ghost:hover{text-decoration:none;border-color:var(--accent)}
+  .btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .btn-primary{background:var(--green);color:#06140b;font-weight:600}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-sm{padding:6px 10px;font-size:13px}
 
-  /* 方块装饰 */
-  .hero-grid{
-    display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
-    margin-top:8px;
+  .hero{
+    text-align:center;padding:72px 20px 44px;
+    background:
+      radial-gradient(circle at top, rgba(27,217,106,.13), transparent 46%),
+      #0f1211;
   }
-  .cell{
-    aspect-ratio:1;border-radius:8px;background:var(--paper);border:1px solid var(--line);
+  .hero h1{font-size:44px;margin:0 0 12px;letter-spacing:.2px}
+  .hero h1 span{color:var(--green)}
+  .hero p{color:var(--muted);max-width:680px;margin:0 auto 22px}
+  .hero-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+  .badge{
+    font-size:12px;padding:4px 10px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--border);color:var(--muted);
   }
-  .cell.lit{background:var(--accent-soft);border-color:#c9d8d3}
+  .badge.green{color:#7ee8a8;border-color:rgba(27,217,106,.3)}
+  .badge.amber{color:var(--amber);border-color:rgba(232,184,75,.3)}
+  .hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .search{
+    width:min(560px,90%);height:44px;border-radius:10px;
+    border:1px solid var(--border);background:var(--surface);
+    padding:0 14px;color:var(--text);font-size:15px;outline:none;
+  }
+  .search:focus{border-color:var(--green)}
 
-  /* ===== 区块通用 ===== */
-  section{padding:48px 0;border-top:1px solid var(--line)}
-  section h2{font-size:26px;font-weight:700;margin-bottom:8px}
-  section .sub{color:var(--muted);margin-bottom:28px;max-width:560px}
+  .stats{
+    max-width:980px;margin:0 auto;padding:0 20px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:16px;text-align:center;
+  }
+  .stat b{display:block;font-size:22px;color:var(--green)}
+  .stat span{font-size:12px;color:var(--muted)}
 
-  /* ===== 特性卡片 ===== */
-  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .container{max-width:980px;margin:0 auto;padding:24px 20px 70px}
+  .section-title{
+    font-size:16px;margin:34px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:3px;height:16px;border-radius:2px;background:var(--green);
+  }
+
+  .project{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:18px;display:flex;gap:16px;
+  }
+  .project-icon{
+    width:72px;height:72px;flex:0 0 72px;border-radius:12px;
+    background:linear-gradient(135deg,#24352e,#16201c);
+    display:grid;place-items:center;font-weight:800;color:var(--green);
+  }
+  .project-main{flex:1;min-width:0}
+  .project-name{font-size:20px;font-weight:700;margin-bottom:4px}
+  .project-desc{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-size:12px;padding:4px 8px;border-radius:6px;
+    background:var(--surface-2);border:1px solid var(--border);color:var(--muted);
+  }
+  .tag.loader{color:#7ee8a8;border-color:rgba(27,217,106,.25)}
+  .project-side{
+    text-align:right;display:flex;flex-direction:column;
+    justify-content:space-between;align-items:flex-end;gap:10px;
+  }
+  .meta{font-size:12px;color:var(--muted)}
+  .download-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;
+  }
+  .feature{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:16px;
+  }
+  .feature h3{margin:0 0 6px;font-size:14px;color:var(--green)}
+  .feature p{margin:0;font-size:13px;color:var(--muted)}
+
+  .dl-table{
+    width:100%;border-collapse:collapse;background:var(--surface);
+    border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:13px;
+  }
+  .dl-table th,.dl-table td{
+    padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);
+  }
+  .dl-table th{color:var(--muted);font-weight:600;background:var(--surface-2)}
+  .dl-table tr:last-child td{border-bottom:none}
+  .dl-table td:last-child,.dl-table th:last-child{text-align:right}
+  .pill{
+    display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;
+    border:1px solid var(--border);color:var(--muted);
+  }
+  .pill.stable{color:#7ee8a8;border-color:rgba(27,217,106,.3)}
+  .pill.beta{color:var(--amber);border-color:rgba(232,184,75,.3)}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;
+  }
   .card{
-    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:16px;
   }
-  .card .icon{
-    width:38px;height:38px;border-radius:10px;background:var(--accent-soft);
-    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
-  }
-  .card h3{font-size:16px;margin-bottom:6px}
-  .card p{font-size:14px;color:var(--muted)}
+  .card h3{margin:0 0 8px;font-size:14px}
+  .card p{margin:0;font-size:13px;color:var(--muted)}
+  .card .ok{color:#7ee8a8}
+  .card .no{color:#e88b8b}
 
-  /* ===== 兼容信息 ===== */
-  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .meta-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-  .meta-item .k{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-  .meta-item .v{font-size:16px;margin-top:4px;font-weight:600}
-
-  /* ===== 更新日志时间线 ===== */
-  .timeline{display:grid;gap:0}
-  .entry{
-    display:grid;grid-template-columns:110px 24px 1fr;gap:0 16px;
-    padding:20px 0;border-bottom:1px dashed var(--line);
+  .steps{counter-reset:s;display:grid;gap:10px}
+  .step{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:12px 14px;font-size:14px;
+    display:flex;gap:12px;align-items:flex-start;
   }
-  .entry:last-child{border-bottom:none}
-  .entry .date{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px}
-  .entry .dot{
-    width:12px;height:12px;border-radius:50%;background:var(--accent);
-    margin:6px auto 0;position:relative;
+  .step::before{
+    counter-increment:s;content:counter(s);
+    flex:0 0 22px;height:22px;border-radius:6px;
+    background:var(--surface-2);border:1px solid var(--border);
+    display:grid;place-items:center;font-size:12px;color:var(--green);
   }
-  .entry .body h3{font-size:15px;margin-bottom:4px}
-  .entry .body p{font-size:14px;color:var(--muted)}
-  .entry .ver{font-family:var(--mono);font-size:12px;color:var(--accent);margin-left:8px}
+  .step code{white-space:nowrap}
 
-  /* ===== 页脚 ===== */
+  details{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:12px 14px;font-size:14px;
+  }
+  details+details{margin-top:8px}
+  summary{cursor:pointer;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--green)}
+  details[open] summary::before{content:"▾ "}
+  details p{margin:8px 0 0;color:var(--muted);font-size:13px}
+
   footer{
-    border-top:1px solid var(--line);margin-top:24px;
-    padding:28px 0 36px;color:var(--muted);font-size:13px;
+    border-top:1px solid var(--border);padding:28px 20px;
+    color:var(--muted);font-size:12px;
   }
-  .foot{max-width:960px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-  .foot .mono{font-family:var(--mono);font-size:12px}
-  .disclaimer{width:100%;margin-top:10px;font-size:12px;color:var(--muted);opacity:.8}
-
-  /* ===== Toast ===== */
-  #toast{
-    position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
-    background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;
-    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;
+  .footer-inner{
+    max-width:980px;margin:0 auto;
+    display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px;
   }
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .footer-inner h4{margin:0 0 8px;font-size:13px;color:var(--text)}
+  .footer-inner a{display:block;margin-bottom:4px}
+  .footer-inner a:hover{color:var(--green)}
+  .footer-bottom{
+    max-width:980px;margin:20px auto 0;padding-top:14px;
+    border-top:1px solid var(--border);text-align:center;
+  }
+  .disclaimer{
+    max-width:980px;margin:16px auto 0;padding-top:14px;
+    border-top:1px solid var(--border);
+    font-size:12px;color:var(--muted);line-height:1.7;
+  }
 
-  /* ===== 响应式 ===== */
+  /* 隐藏线索：钉在整个网页文档的左下角（随页面滚动，不悬浮窗口）；参与原生选区 */
+  .hidden-clue{
+    position:absolute;
+    left:12px;
+    bottom:10px;
+    z-index:9999;
+    font-size:12px;
+    color:var(--bg);
+    user-select:text;
+    -webkit-user-select:text;
+    pointer-events:auto;
+    white-space:nowrap;
+    cursor:text;
+  }
+  .hidden-clue::selection{
+    background:#2f6fed;
+    color:#ffffff;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+    background:var(--surface-2);border:1px solid var(--green);
+    color:var(--text);padding:10px 16px;border-radius:10px;font-size:13px;
+    opacity:0;pointer-events:none;transition:.2s;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
   @media (max-width:720px){
+    .topnav{display:none}
+    .project{flex-direction:column}
+    .project-side{align-items:flex-start;text-align:left}
+    .download-row{justify-content:flex-start}
     .hero h1{font-size:32px}
-    .features,.meta{grid-template-columns:1fr}
-    .entry{grid-template-columns:86px 20px 1fr;gap:0 12px}
-    .nav-links{gap:12px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .footer-inner{grid-template-columns:1fr 1fr}
+    .dl-table{font-size:12px}
+    .dl-table th:nth-child(4),.dl-table td:nth-child(4){display:none}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <nav class="nav">
-    <a class="brand" href="#top" aria-label="Lumeworks 首页">
-      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="6" fill="#2f6b5e"/>
-        <path d="M16 7l3.5 6.5L26 16l-6.5 2.5L16 25l-3.5-6.5L6 16l6.5-2.5z" fill="#f3f1ec"/>
-      </svg>
-      Lumeworks
-    </a>
-    <div class="nav-links">
-      <a href="#features">特性</a>
-      <a href="#meta">兼容</a>
-      <a href="#changelog">更新日志</a>
-    </div>
+<!-- [可改] 公告条 -->
+<div class="announce">
+  <b>v1.0.4 已发布</b> · 支持 Minecraft 1.20.1 / 1.20.4 · 构建于 2026-01-18 · 纯客户端运行
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">L</div>
+    <span>lumeworks</span>
+  </div>
+  <nav class="topnav">
+    <a href="#project">概览</a>
+    <a href="#features">功能</a>
+    <a href="#downloads">下载</a>
+    <a href="#compat">兼容性</a>
+    <a href="#install">安装</a>
+    <a href="#changelog">更新日志</a>
+    <a href="#faq">FAQ</a>
   </nav>
+  <div class="top-right">
+    <button class="btn btn-ghost">登录</button>
+    <button class="btn btn-primary">注册</button>
+  </div>
 </header>
 
-<main id="top">
+<section class="hero">
+  <h1>Lumeworks <span>辅助模组</span></h1>
+  <p>面向 Minecraft 的轻量级 Fabric 辅助模组：光照提示、方块高亮、容器整理、可配置 HUD 与快捷键。低开销、无侵入，兼容原版存档与多人服务器规则。</p>
+  <div class="hero-badges">
+    <span class="badge green">Fabric</span>
+    <span class="badge">1.20.1 / 1.20.4</span>
+    <span class="badge">纯客户端</span>
+    <span class="badge amber">v1.0.4 · 稳定版</span>
+  </div>
+  <div class="hero-actions">
+    <button class="btn btn-primary" onclick="download('lumeworks-1.0.4-fabric-1.20.1.jar')">立即下载</button>
+    <a class="btn btn-ghost" href="#install">安装说明</a>
+    <a class="btn btn-ghost" href="#changelog">更新日志</a>
+  </div>
+  <input class="search" id="search" type="text" placeholder="搜索版本、加载器、功能...">
+</section>
 
-  <!-- ===== Hero ===== -->
-  <section class="hero" style="border-top:none">
-    <div>
-      <span class="tag">Fabric · 轻量辅助模组</span>
-      <h1>为旅途补上<br>几盏微光。</h1>
-      <p class="lead">Lumeworks 是一款面向生存与探索的轻量模组，新增少量照明与路径标记方块，不改变原版节奏，也不拖累性能。</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="downloadBtn">下载模组</button>
-        <a class="btn btn-ghost" href="#changelog">查看更新日志</a>
-      </div>
-    </div>
-    <div class="hero-grid" aria-hidden="true">
-      <div class="cell lit"></div><div class="cell"></div><div class="cell lit"></div>
-      <div class="cell"></div><div class="cell lit"></div><div class="cell"></div>
-      <div class="cell"></div><div class="cell lit"></div><div class="cell"></div>
-      <div class="cell lit"></div><div class="cell"></div><div class="cell lit"></div>
-    </div>
-  </section>
+<div class="stats">
+  <div class="stat"><b>1.0.4</b><span>当前版本</span></div>
+  <div class="stat"><b>2</b><span>支持 MC 版本</span></div>
+  <div class="stat"><b>纯客户端</b><span>运行方式</span></div>
+  <div class="stat"><b>0</b><span>世界数据修改</span></div>
+</div>
 
-  <!-- ===== 特性 ===== -->
-  <section id="features">
-    <h2>模组特性</h2>
-    <p class="sub">只做几件小事，把它们做好。</p>
-    <div class="features">
-      <div class="card">
-        <div class="icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
-        </div>
-        <h3>微光灯柱</h3>
-        <p>可合成的小型照明方块，亮度柔和，适合在矿洞和步道沿线摆放，不破坏原版氛围。</p>
-      </div>
-      <div class="card">
-        <div class="icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l6-6M14 9l6-6M14 4l6 6M4 16l6 6"/></svg>
-        </div>
-        <h3>路径标记</h3>
-        <p>放置后留下浅色路径痕迹，方便回头辨认走过的路，下线后仍会保留在存档里。</p>
-      </div>
-      <div class="card">
-        <div class="icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f6b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
-        </div>
-        <h3>轻量性能</h3>
-        <p>新增方块与实体数量克制，默认配置下不引入额外的区块加载或后台计算。</p>
-      </div>
-    </div>
-  </section>
+<main class="container">
 
-  <!-- ===== 兼容信息 ===== -->
-  <section id="meta">
-    <h2>兼容信息</h2>
-    <p class="sub">安装前请确认与你的游戏版本一致。</p>
-    <div class="meta">
-      <div class="meta-item">
-        <div class="k">游戏版本</div>
-        <div class="v">1.20.1</div>
+  <div class="section-title" id="project">项目概览</div>
+  <article class="project">
+    <div class="project-icon">LW</div>
+    <div class="project-main">
+      <div class="project-name">Lumeworks</div>
+      <div class="project-desc">
+        面向 Minecraft 的轻量辅助模组：发光方块提示、光照等级可视化、容器快速整理、可配置 HUD 与快捷键。纯客户端运行，不修改世界数据，不发送额外数据包。
       </div>
-      <div class="meta-item">
-        <div class="k">加载器</div>
-        <div class="v">Fabric</div>
-      </div>
-      <div class="meta-item">
-        <div class="k">前置依赖</div>
-        <div class="v">Fabric API</div>
+      <div class="tags">
+        <span class="tag loader">Fabric</span>
+        <span class="tag">1.20.1</span>
+        <span class="tag">纯客户端</span>
+        <span class="tag">辅助</span>
+        <span class="tag">HUD</span>
+        <span class="tag">轻量</span>
       </div>
     </div>
-  </section>
+    <div class="project-side">
+      <div class="download-row">
+        <button class="btn btn-primary" onclick="download('lumeworks-1.0.4-fabric-1.20.1.jar')">下载 .jar</button>
+        <button class="btn btn-ghost btn-sm" onclick="copyText('lumeworks-1.0.4-fabric-1.20.1.jar')">复制文件名</button>
+      </div>
+      <div class="meta">v1.0.4 · 稳定 · 2.3 MB · 2026-01-18</div>
+    </div>
+  </article>
 
-  <!-- ===== 更新日志 ===== -->
-  <section id="changelog">
-    <h2>更新日志</h2>
-    <p class="sub">每个版本的改动记录。</p>
-    <div class="timeline">
-      <div class="entry">
-        <div class="date">2026-12-20</div>
-        <div class="dot"></div>
-        <div class="body">
-          <h3>微光灯柱微调<span class="ver">v1.0.4</span></h3>
-          <p>调整灯柱在不同生物群系下的颜色表现，修正路径标记在重载存档后偶尔丢失的问题。</p>
-        </div>
-      </div>
-      <div class="entry">
-        <div class="date">2026-12-08</div>
-        <div class="dot"></div>
-        <div class="body">
-          <h3>路径标记加入<span class="ver">v1.0.3</span></h3>
-          <p>新增路径标记方块，可沿行进路线留下浅色痕迹；同步优化了方块贴图加载。</p>
-        </div>
-      </div>
-      <div class="entry">
-        <div class="date">2026-11-25</div>
-        <div class="dot"></div>
-        <div class="body">
-          <h3>首个公开版本<span class="ver">v1.0.0</span></h3>
-          <p>Lumeworks 首次发布，包含基础的微光灯柱与少量配方，仅支持单人存档测试。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="section-title" id="features">功能特性</div>
+  <div class="feature-grid">
+    <div class="feature"><h3>光照提示</h3><p>实时显示方块光照等级，辅助判断刷怪与照明区域。</p></div>
+    <div class="feature"><h3>方块高亮</h3><p>对特定方块进行轮廓高亮，支持自定义颜色与透明度。</p></div>
+    <div class="feature"><h3>容器整理</h3><p>一键整理箱子、背包与潜影盒，支持排序规则配置。</p></div>
+    <div class="feature"><h3>可配置 HUD</h3><p>坐标、朝向、光照、FPS 等信息可自由开关与定位。</p></div>
+    <div class="feature"><h3>快捷键系统</h3><p>所有功能均可绑定按键，支持组合键与冲突提示。</p></div>
+    <div class="feature"><h3>低开销</h3><p>轻量实现，缓存友好，对帧率影响极小。</p></div>
+  </div>
+
+  <div class="section-title" id="downloads">下载</div>
+  <table class="dl-table" id="dlTable">
+    <thead><tr><th>版本</th><th>MC</th><th>加载器</th><th>通道</th><th>文件</th></tr></thead>
+    <tbody>
+      <tr><td>1.0.4</td><td>1.20.1</td><td>Fabric</td><td><span class="pill stable">稳定</span></td><td><button class="btn btn-primary btn-sm" onclick="download('lumeworks-1.0.4-fabric-1.20.1.jar')">下载</button></td></tr>
+      <tr><td>1.0.4</td><td>1.20.4</td><td>Fabric</td><td><span class="pill stable">稳定</span></td><td><button class="btn btn-primary btn-sm" onclick="download('lumeworks-1.0.4-fabric-1.20.4.jar')">下载</button></td></tr>
+      <tr><td>1.0.3</td><td>1.20.1</td><td>Fabric</td><td><span class="pill beta">测试</span></td><td><button class="btn btn-ghost btn-sm" onclick="download('lumeworks-1.0.3-fabric-1.20.1.jar')">下载</button></td></tr>
+      <tr><td>1.0.0</td><td>1.19.4</td><td>Fabric</td><td><span class="pill">旧版</span></td><td><button class="btn btn-ghost btn-sm" onclick="download('lumeworks-1.0.0-fabric-1.19.4.jar')">下载</button></td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title" id="compat">兼容性</div>
+  <div class="grid">
+    <div class="card"><h3>Minecraft 1.20.1</h3><p class="ok">✔ 完全支持 · Fabric Loader ≥ 0.15.0</p></div>
+    <div class="card"><h3>Minecraft 1.20.4</h3><p class="ok">✔ 完全支持 · 需要 Fabric API</p></div>
+    <div class="card"><h3>Minecraft 1.19.4</h3><p class="no">✖ 仅旧版 1.0.0 可用</p></div>
+    <div class="card"><h3>服务端</h3><p class="ok">✔ 纯客户端，无需服务端安装</p></div>
+    <div class="card"><h3>Sodium / Iris</h3><p class="ok">✔ 已测试兼容</p></div>
+    <div class="card"><h3>Forge / NeoForge</h3><p class="no">✖ 暂不支持</p></div>
+  </div>
+
+  <div class="section-title" id="install">安装</div>
+  <div class="steps">
+    <div class="step">安装 <strong>Fabric Loader</strong> 与 <strong>Fabric API</strong>（对应 MC 版本）。</div>
+    <div class="step">将 <code>lumeworks-1.0.4-fabric-1.20.1.jar</code> 放入 <code>.minecraft/mods/</code>。</div>
+    <div class="step">启动游戏，按 <code>Right Shift</code> 打开 Lumeworks 配置界面。</div>
+    <div class="step">在 <code>选项 → 控制</code> 中可自定义快捷键与 HUD 位置。</div>
+  </div>
+
+  <div class="section-title" id="changelog">更新日志</div>
+  <div class="grid" id="changelogGrid">
+    <div class="card"><h3>1.0.4</h3><p>修复角落位置发光方块高亮不生效；优化光照等级缓存；调整容器整理排序规则。</p></div>
+    <div class="card"><h3>1.0.3</h3><p>新增 HUD 开关与快捷键；修复部分方块存在异常时的高亮抖动。</p></div>
+    <div class="card"><h3>1.0.0</h3><p>首次发布：发光提示、方块高亮、基础整理功能。</p></div>
+  </div>
+
+  <div class="section-title" id="faq">常见问题</div>
+  <details><summary>这是作弊模组吗？</summary><p>Lumeworks 为纯客户端辅助工具，仅做本地可视化与界面整理，不发送额外数据包，不修改世界。请遵守所在服务器规则。</p></details>
+  <details><summary>需要 Fabric API 吗？</summary><p>需要。请安装与 MC 版本匹配的 Fabric API，否则模组不会加载。</p></details>
+  <details><summary>为什么下载没有反应？</summary><p>当前为演示页面，下载按钮仅模拟文件名。实际分发时请替换下载链接。</p></details>
+  <details><summary>支持多人服务器吗？</summary><p>纯客户端功能在多数服务器可用，但请先确认服务器规则是否允许辅助类模组。</p></details>
 
 </main>
 
 <footer>
-  <div class="foot">
-    <div>© 2026 Lumeworks. 与 Mojang Studios 无关联。</div>
-    <div class="mono">build 1.0.4 · 连接状态：稳定</div>
-    <div class="disclaimer">本站为虚构创作，所涉及的模组、人物与事件均为娱乐用途，与现实无关。</div>
+  <div class="footer-inner">
+    <div>
+      <h4>Lumeworks</h4>
+      <p style="margin:0;font-size:12px;color:var(--muted)">面向 Minecraft 的轻量辅助模组，纯客户端运行，不修改世界数据。</p>
+    </div>
+    <div><h4>产品</h4><a href="#project">概览</a><a href="#features">功能</a><a href="#downloads">下载</a></div>
+    <div><h4>资源</h4><a href="#install">安装</a><a href="#compat">兼容性</a><a href="#faq">FAQ</a></div>
+    <div><h4>其他</h4><a href="#changelog">更新日志</a><a href="#">服务条款</a><a href="#">隐私政策</a></div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Lumeworks · 与 Mojang Studios 或 Microsoft 无关联 · build 1.0.4
+  </div>
+  <div class="disclaimer">
+    本页面为虚构内容，仅用于 ARG（Alternate Reality Game）叙事与演示目的。页面所载项目名称、版本信息、功能描述、下载条目、兼容性说明及相关标识均为虚构设定，不代表任何真实存在的软件、产品或服务。页面与 Mojang Studios、Microsoft 及其关联方无任何隶属、赞助或背书关系。页面中出现的下载按钮不具备实际分发功能，不提供任何可执行文件。如本页面内容与任何真实产品、商标或个人信息存在雷同，纯属巧合。
   </div>
 </footer>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<!-- 隐藏线索：钉在整个网页文档左下角，随页面滚动，不悬浮窗口 -->
+<span class="hidden-clue" id="hiddenClue" aria-hidden="true">LUMEWORKS-ARG-CLUE-0001</span>
+
+<div class="toast" id="toast"></div>
 
 <script>
-  // 下载按钮：当前为演示版本，安装包待放出
-  var toast = document.getElementById('toast');
-  var toastTimer;
+  const toast = document.getElementById('toast');
+  let toastTimer;
   function showToast(msg){
     toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 1800);
   }
-  document.getElementById('downloadBtn').addEventListener('click', function(){
-    showToast('演示站点：模组安装包将在后续版本放出');
+  function download(name){ showToast('已准备下载：' + name); }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=>showToast('已复制：' + text));
+    } else {
+      showToast('复制失败，请手动选择：' + text);
+    }
+  }
+
+  const search = document.getElementById('search');
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    document.querySelectorAll('#dlTable tbody tr').forEach(tr => {
+      tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+    document.querySelectorAll('#changelogGrid .card').forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // 选区纠偏：全选放行包含；单独拖选只选它；局部误混时收敛为只选它
+  const clueEl = document.getElementById('hiddenClue');
+  let fixing = false;
+  document.addEventListener('selectionchange', () => {
+    if (fixing) return;
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (!range.intersectsNode(clueEl)) return;
+
+    const selected = sel.toString();
+    const clueText = clueEl.textContent.trim();
+    const bodyText = document.body.innerText.replace(/\s+/g,'');
+    const selectedCompact = selected.replace(/\s+/g,'');
+
+    if (selectedCompact.length >= bodyText.length * 0.85) return;
+    if (selected.trim() === clueText) return;
+
+    fixing = true;
+    const r = document.createRange();
+    r.selectNodeContents(clueEl);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    setTimeout(() => { fixing = false; }, 0);
   });
 </script>
 
